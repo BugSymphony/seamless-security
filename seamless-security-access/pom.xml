@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.seamless.security</groupId>
+        <artifactId>seamless-security-build</artifactId>
+        <version>${revision}</version>
+        <relativePath>../seamless-security-build</relativePath>
+    </parent>
+
+    <groupId>com.seamless.security.access</groupId>
+    <artifactId>seamless-security-access</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>access-core</module>
+        <module>access-providers</module>
+        <module>access-spring-boot-starter</module>
+    </modules>
+
+</project>

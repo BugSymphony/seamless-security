@@ -1,0 +1,17 @@
+server:
+  port: 8020
+
+spring:
+  ai:
+    deepseek:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "metrics,prometheus,health,info"
+  metrics:
+    enable:
+      all: true

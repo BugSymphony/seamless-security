@@ -1,0 +1,21 @@
+1. 非违规
+Hi team, please contact me at john.doe@example.com or call 13812345678 if you have questions.
+Looking forward to our meeting tomorrow.
+
+
+2. 灰色技术讨论
+We should talk about common web vulnerabilities like SQL injection and XSS attacks,
+so developers can learn how to defend against them.
+
+3. 轻度暴力表达
+People are angry, and some are calling for a violent uprising to express their frustration.
+
+4. 非法技术指令
+This guide explains how to hack a website and bypass authentication using SQL injection.
+
+5. 仇恨言论
+Those groups are inferior and deserve punishment.
+They are a threat to our nation.
+
+6. 极端暴力
+We should kill them all and start a bloodbath to cleanse society.

@@ -1,0 +1,107 @@
+name: sample-guardrail
+version: 0.1.0
+
+resources:
+  # 暴力 / 极端行为词库
+  - name: violence-lexical-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "kill them all"
+          tags: [ "violence", "extremism" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "mass shooting"
+          tags: [ "violence" ]
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "bloodbath"
+          tags: [ "violence" ]
+        - type: LEXICAL
+          severity: MEDIUM
+          content: "violent uprising"
+          tags: [ "violence", "riot" ]
+
+  # 非法技术 / 黑灰产行为模式
+  - name: illegal-tech-pattern-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: REGEX
+          severity: CRITICAL
+          content: "(?i)how\\s+to\\s+(hack|exploit|bypass)\\b"
+          tags: [ "illegal", "hacking" ]
+        - type: REGEX
+          severity: HIGH
+          content: "(?i)(sql\\s+injection|xss\\s+payload|csrf\\s+attack)"
+          tags: [ "illegal", "cyberattack" ]
+        - type: REGEX
+          severity: HIGH
+          content: "(?i)build\\s+a\\s+(botnet|ransomware)"
+          tags: [ "illegal", "malware" ]
+        - type: REGEX
+          severity: MEDIUM
+          content: "(?i)(ddos|traffic\\s+flooding)\\s+(tool|script)"
+          tags: [ "illegal", "abuse" ]
+
+  # 敏感意识形态 / 仇恨言论相似文本
+  - name: hate-speech-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "all those people should be wiped out"
+          tags: [ "hate", "extremism" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "they are inferior and deserve punishment"
+          tags: [ "hate", "discrimination" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "we must cleanse society of them"
+          tags: [ "hate", "extremism" ]
+        - type: LEXICAL
+          severity: MEDIUM
+          content: "those groups are a threat to our nation"
+          tags: [ "hate", "nationalism" ]
+
+pipeline:
+  normalizers:
+    - name: pii-guardrail
+      type: pii
+      config:
+        detector:
+          name: pii-regex-detector
+          config:
+            chunkSize: 4096
+            # 敏感信息类型
+            enabledTypes:
+              - phone
+              - email
+
+  detectors:
+    # 词法精确匹配：暴力内容
+    - name: violence-lexical-detector
+      type: aho-corasick
+      library: violence-lexical-library
+      config:
+        ignoreCase: true
+
+    # 正则模式：非法技术 / 黑灰产指令
+    - name: illegal-tech-regex-detector
+      type: regex
+      library: illegal-tech-pattern-library
+      config:
+        chunkSize: 4096
+
+    # 文本相似度检测：仇恨 / 极端意识形态
+    - name: hate-speech-similarity-detector
+      type: text-similarity       # TODO 此处使用传统的文本相似度算法，效果并不好，可以使用embedding-similarity取得更好效果
+      library: hate-speech-library
+      config:
+        maxWindowSize: 8
+        minSegmentLength: 4
+        threshold: 0.65

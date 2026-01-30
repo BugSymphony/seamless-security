@@ -1,0 +1,9 @@
+server:
+  port: 8010
+
+spring:
+  ai:
+    zhipuai:
+      api-key: ${AI_ZHIPU_API_KEY}
+    deepseek:
+      api-key: ${AI_DEEPSEEK_API_KEY}

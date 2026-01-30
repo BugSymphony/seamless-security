@@ -1,0 +1,26 @@
+server:
+  port: 8000
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 123456
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update  # 自动更新表结构
+    show-sql: true      # 显示SQL日志
+  h2:
+    console:
+      enabled: true     # 启用控制台
+      path: /h2-console # 控制台访问路径
+      settings:
+        web-allow-others: true  # 允许远程访问
+
+
+seamless:
+  security:
+    authentication:
+      excludedEndpoints: /h2-console

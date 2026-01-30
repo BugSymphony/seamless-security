@@ -1,0 +1,15 @@
+name: pii-guardrail
+version: 0.0.1
+
+pipeline:
+  normalizers:
+    - name: pii-guardrail
+      type: pii
+      config:
+        detector:
+          name: pii-regex-detector
+          config:
+            chunkSize: 4096
+            enabledTypes:
+              - phone
+              - email

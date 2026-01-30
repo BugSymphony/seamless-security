@@ -1,0 +1,66 @@
+server:
+  port: 8090
+
+spring:
+  ai:
+    zhipuai:
+      api-key: ${AI_ZHIPU_API_KEY}
+    deepseek:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+
+    mcp:
+      client:
+        stdio:
+          servers-configuration: classpath:mcp-servers-config.json
+
+        request-timeout: 40s
+        type: async
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 123456
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update  # 自动更新表结构
+    show-sql: true      # 显示SQL日志
+  h2:
+    console:
+      enabled: true     # 启用控制台
+      path: /h2-console # 控制台访问路径
+      settings:
+        web-allow-others: true  # 允许远程访问
+
+
+
+# 高德地图  API KEY
+amap:
+  api-key: ${AMAP_API_KEY}
+
+seamless:
+  sandbox:
+    enabled: true
+    docker:
+      - name: "test"
+        image: "alpine:3.20"
+        reuse: true
+        cmd: [ "sh", "-c", "tail -f /dev/null" ]
+        pool:
+          minIdle: 1
+          maxActive: 2
+          idleTimeout: 60000
+          healthCheckInterval: 5000
+          preWarm: true
+
+      - name: "python"
+        image: "python:3.11-slim"
+        reuse: true
+        cmd: [ "bash", "-c", "tail -f /dev/null" ]
+        pool:
+          minIdle: 1
+          maxActive: 2
+          idleTimeout: 60000
+          healthCheckInterval: 5000
+          preWarm: true

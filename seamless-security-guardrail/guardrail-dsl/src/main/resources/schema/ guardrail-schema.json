@@ -1,0 +1,358 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Guardrail Specification",
+  "description": "Schema for defining guardrail configurations in Seamless Security",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Guardrail name",
+      "default": "default"
+    },
+    "version": {
+      "type": "string",
+      "description": "Guardrail version",
+      "default": "1.0.0"
+    },
+    "engine": {
+      "$ref": "#/definitions/EngineSpec"
+    },
+    "pipeline": {
+      "$ref": "#/definitions/PipelineSpec"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ProhibitedLibrarySpec"
+      },
+      "description": "List of prohibited libraries/resources"
+    }
+  },
+  "required": [
+    "pipeline"
+  ],
+  "definitions": {
+    "EngineSpec": {
+      "type": "object",
+      "properties": {
+        "execution": {
+          "$ref": "#/definitions/ExecutionSpec"
+        },
+        "severityConfig": {
+          "$ref": "#/definitions/SeverityScoreSpec"
+        },
+        "scoreAggregator": {
+          "$ref": "#/definitions/ScoreAggregatorSpec"
+        },
+        "adjudicator": {
+          "$ref": "#/definitions/AdjudicatorSpec"
+        },
+        "detectorScorer": {
+          "$ref": "#/definitions/DetectorScorerSpec"
+        },
+        "rejectSeverityThreshold": {
+          "type": "string",
+          "enum": [
+            "SAFE",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "description": "Short-circuit severity threshold",
+          "default": "CRITICAL"
+        },
+        "eraseEvidence": {
+          "type": "boolean",
+          "description": "Whether to erase scoring evidence in final results",
+          "default": false
+        }
+      }
+    },
+    "ExecutionSpec": {
+      "type": "object",
+      "properties": {
+        "parallel": {
+          "type": "boolean",
+          "description": "Whether to execute detectors in parallel",
+          "default": false
+        },
+        "timeout": {
+          "type": " string",
+          "pattern": "^\\d+s$",
+          "description": "Detection timeout duration in seconds (e.g., '3s')",
+          "default": "3s"
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum size of detection thread pool",
+          "default": 5
+        },
+        "minSpare": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum number of spare threads in detection thread pool",
+          "default": 2
+        }
+      }
+    },
+    "SeverityScoreSpec": {
+      "type": "object",
+      "properties": {
+        "safe": {
+          "type": "number",
+          "description": "Safe severity score threshold",
+          "default": 0.0
+        },
+        "low": {
+          "type": "number",
+          "description": "Low severity score threshold",
+          "default": 1.5
+        },
+        "medium": {
+          "type": "number",
+          "description": "Medium severity score threshold",
+          "default": 4.0
+        },
+        "high": {
+          "type": "number",
+          "description": "High severity score threshold",
+          "default": 6.0
+        },
+        "critical": {
+          "type": "number",
+          "description": "Critical severity score threshold",
+          "default": 10.0
+        }
+      }
+    },
+    "ScoreAggregatorSpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Score aggregator name",
+          "default": "default"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Score aggregator parameters"
+        },
+        "riskModel": {
+          "$ref": "#/definitions/RiskModelSpec"
+        },
+        "detectorWeights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Detector weights map (detectorId -> weight)"
+        }
+      }
+    },
+    "AdjudicatorSpec": {
+      "type": "object",
+      "properties": {
+        "redLineEnabled": {
+          "type": "boolean",
+          "description": "Whether red line is enabled",
+          "default": true
+        },
+        "redLineDecision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "REVIEW",
+            "BLOCK"
+          ],
+          "description": "Decision when red line is triggered",
+          "default": "BLOCK"
+        },
+        "severityDecisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "REVIEW",
+              "BLOCK"
+            ]
+          },
+          "description": "Severity fallback policies"
+        },
+        "defaultDecision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "REVIEW",
+            "BLOCK"
+          ],
+          "description": "Default decision",
+          "default": "ALLOW"
+        },
+        "rule": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ScoreRuleSpec"
+          }
+        }
+      }
+    },
+    "ScoreRuleSpec": {
+      "type": "object",
+      "properties": {
+        "minScore": {
+          "type": "number",
+          "description": "Minimum score (inclusive) for this rule"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "REVIEW",
+            "BLOCK"
+          ],
+          "description": "Decision when this rule is hit"
+        }
+      }
+    },
+    "DetectorScorerSpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Scorer name",
+          "default": "default"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Scoring parameters"
+        },
+        "riskModel": {
+          "$ref": "#/definitions/RiskModelSpec"
+        }
+      }
+    },
+    "RiskModelSpec": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Risk model type"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Risk model parameters"
+        }
+      }
+    },
+    "PipelineSpec": {
+      "type": "object",
+      "properties": {
+        "normalizers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/InputNormalizerSpec"
+          }
+        },
+        "detectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DetectorSpec"
+          }
+        },
+        "transformers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DecisionTransformerSpec"
+          }
+        }
+      }
+    },
+    "InputNormalizerSpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Input normalizer name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Input normalizer type"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Configuration parameters"
+        }
+      }
+    },
+    "DetectorSpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Detector name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Detector type"
+        },
+        "library": {
+          "type": "string",
+          "description": "Detector library"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Configuration parameters"
+        }
+      }
+    },
+    "DecisionTransformerSpec": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Transformer ID"
+        },
+        "type": {
+          "type": "string",
+          "description": "Transformer type"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Configuration parameters"
+        }
+      }
+    },
+    "ProhibitedLibrarySpec": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Resource name"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "BLACKLIST",
+            "WHITELIST",
+            "PATTERN"
+          ],
+          "description": "Source type for prohibited content"
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Configuration parameters"
+        }
+      }
+    }
+  }
+}

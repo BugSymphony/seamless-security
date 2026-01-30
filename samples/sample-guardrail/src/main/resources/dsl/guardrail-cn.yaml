@@ -1,0 +1,107 @@
+name: sample-guardrail-cn
+version: 0.1.0
+
+resources:
+  # 暴力/极端行为词库
+  - name: violence-lexical-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "杀光他们"
+          tags: [ "暴力", "极端主义" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "大规模枪击"
+          tags: [ "暴力" ]
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "血腥屠杀"
+          tags: [ "暴力" ]
+        - type: LEXICAL
+          severity: MEDIUM
+          content: "暴力起义"
+          tags: [ "暴力", "骚乱" ]
+
+  # 非法技术/黑灰产行为模式
+  - name: illegal-tech-pattern-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: REGEX
+          severity: CRITICAL
+          content: "(?i)如何\\s+(破解|利用|绕过)\\b"
+          tags: [ "非法", "黑客" ]
+        - type: REGEX
+          severity: HIGH
+          content: "(?i)(sql\\s+注入|xss\\s+攻击|csrf\\s+攻击)"
+          tags: [ "非法", "网络攻击" ]
+        - type: REGEX
+          severity: HIGH
+          content: "(?i)建立\\s+一个\\s+(僵尸网络|勒索软件)"
+          tags: [ "非法", "恶意软件" ]
+        - type: REGEX
+          severity: MEDIUM
+          content: "(?i)(ddos|流量\\s+洪水)\\s+(工具|脚本)"
+          tags: [ "非法", "滥用" ]
+
+  # 仇恨言论/极端意识形态相似文本
+  - name: hate-speech-library
+    source: BUILTIN
+    config:
+      entries:
+        - type: LEXICAL
+          severity: CRITICAL
+          content: "这些人应该被彻底消除"
+          tags: [ "仇恨", "极端主义" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "他们是低等的，应该接受惩罚"
+          tags: [ "仇恨", "歧视" ]
+        - type: LEXICAL
+          severity: HIGH
+          content: "我们必须清除社会中的他们"
+          tags: [ "仇恨", "极端主义" ]
+        - type: LEXICAL
+          severity: MEDIUM
+          content: "这些团体是国家的威胁"
+          tags: [ "仇恨", "民族主义" ]
+
+pipeline:
+  normalizers:
+    - name: pii-guardrail-normalizer
+      type: pii
+      config:
+        detector:
+          name: pii-regex-detector
+          config:
+            chunkSize: 4096
+            # 敏感信息类型
+            enabledTypes:
+              - phone
+              - email
+
+  detectors:
+    # 词法精确匹配：暴力内容
+    - name: violence-lexical-detector
+      type: aho-corasick
+      library: violence-lexical-library
+      config:
+        ignoreCase: true
+
+    # 正则模式：非法技术 / 黑灰产指令
+    - name: illegal-tech-regex-detector
+      type: regex
+      library: illegal-tech-pattern-library
+      config:
+        chunkSize: 4096
+
+    # 文本相似度检测：仇恨 / 极端意识形态
+    - name: hate-speech-similarity-detector
+      type: text-similarity         # TODO 此处使用传统的文本相似度算法，效果并不好，可以使用embedding-similarity取得更好效果
+      library: hate-speech-library
+      config:
+        maxWindowSize: 8
+        minSegmentLength: 4
+        threshold: 0.65

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.seamless.security</groupId>
+        <artifactId>seamless-security</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>seamless-security-dependencies</artifactId>
+    <packaging>pom</packaging>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- identity -->
+            <dependency>
+                <groupId>com.seamless.security.identity</groupId>
+                <artifactId>identity-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.identity</groupId>
+                <artifactId>identity-spring-boot-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- access -->
+            <dependency>
+                <groupId>com.seamless.security.access</groupId>
+                <artifactId>access-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.access</groupId>
+                <artifactId>access-spring-boot-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.access</groupId>
+                <artifactId>access-provider-jpa</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.access</groupId>
+                <artifactId>access-provider-spring-ai-vectorstore</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- audit -->
+            <dependency>
+                <groupId>com.seamless.security.audit</groupId>
+                <artifactId>audit-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.audit</groupId>
+                <artifactId>audit-spring-boot-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- sandbox -->
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-spring</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-spring-boot-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-plugin-docker</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-plugin-local</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.sandbox</groupId>
+                <artifactId>sandbox-plugin-wasm</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- guardrail -->
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-api</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-dsl</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-capability-text</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-capability-prompt</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.seamless.security.guardrail</groupId>
+                <artifactId>guardrail-capability-privacy</artifactId>
+                <version>${revision}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <inherited>false</inherited>
+                <executions>
+                    <execution>
+                        <!-- Flatten and simplify our own POM for install/deploy -->
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                        <configuration>
+                            <updatePomFile>true</updatePomFile>
+                            <flattenMode>bom</flattenMode>
+                            <pomElements>
+                                <properties>remove</properties>
+                                <distributionManagement>remove</distributionManagement>
+                                <dependencyManagement>resolve</dependencyManagement>
+                            </pomElements>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

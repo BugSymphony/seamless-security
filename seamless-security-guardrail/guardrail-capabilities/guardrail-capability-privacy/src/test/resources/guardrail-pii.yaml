@@ -1,0 +1,11 @@
+name: pii-guardrail
+version: 0.0.1
+
+pipeline:
+  detectors:
+    - name: pii-regex-detector
+      type: pii-regex
+      config:
+        chunkSize: 4096
+        enabledTypes:
+          - phone

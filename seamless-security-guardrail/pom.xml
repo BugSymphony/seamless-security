@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.seamless.security</groupId>
+        <artifactId>seamless-security-build</artifactId>
+        <version>${revision}</version>
+        <relativePath>../seamless-security-build</relativePath>
+    </parent>
+    <groupId>com.seamless.security.guardrail</groupId>
+    <artifactId>seamless-security-guardrail</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>guardrail-api</module>
+        <module>guardrail-core</module>
+        <module>guardrail-dsl</module>
+        <module>guardrail-starter</module>
+        <module>guardrail-capabilities</module>
+    </modules>
+
+
+</project>

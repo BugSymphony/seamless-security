@@ -1,0 +1,132 @@
+############################
+# IntelliJ IDEA
+############################
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.idea/shelf/
+.idea/compiler.xml
+.idea/jarRepositories.xml
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+
+############################
+# Java / JVM
+############################
+*.class
+*.log
+hs_err_pid*
+
+############################
+# Maven (Multi-module)
+############################
+target/
+**/target/
+
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+############################
+# Gradle (if any samples)
+############################
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+############################
+# Spring / Config
+############################
+application-local.yml
+application-dev.yml
+application-test.yml
+application-prod.yml
+
+bootstrap-local.yml
+bootstrap-dev.yml
+
+############################
+# Logs & Runtime Artifacts
+############################
+logs/
+**/logs/
+*.log
+*.tmp
+*.swp
+*.bak
+
+############################
+# AI / Sandbox / Execution
+############################
+tmp/
+**/tmp/
+runtime/
+**/runtime/
+
+############################
+# Vector / AI Storage
+############################
+vector-store/
+**/vector-store/
+*.db
+*.sqlite
+*.duckdb
+
+############################
+# Docker / Infra
+############################
+.env
+.env.*
+docker-compose.override.yml
+
+############################
+# WASM / Native / Build Artifacts
+############################
+*.wasm
+*.o
+*.so
+*.dylib
+*.dll
+
+############################
+# Samples Output
+############################
+samples/**/output/
+samples/**/data/
+samples/**/generated/
+
+############################
+# Documentation build
+############################
+docs/.vitepress/dist/
+docs/.docusaurus/
+site/
+
+############################
+# OS
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Other IDEs
+############################
+.vscode/
+*.code-workspace
+
+#flattened POMs
+.flattened-pom.xml

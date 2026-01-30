@@ -1,0 +1,32 @@
+server:
+  port: 8050
+spring:
+  ai:
+    deepseek:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+
+seamless:
+  sandbox:
+    enabled: true
+    docker:
+      - name: "test"
+        image: "alpine:3.20"
+        reuse: true
+        cmd: [ "sh", "-c", "tail -f /dev/null" ]
+        pool:
+          minIdle: 1
+          maxActive: 2
+          idleTimeout: 60000
+          healthCheckInterval: 5000
+          preWarm: true
+
+      - name: "python"
+        image: "python:3.11-slim"
+        reuse: true
+        cmd: [ "bash", "-c", "tail -f /dev/null" ]
+        pool:
+          minIdle: 1
+          maxActive: 2
+          idleTimeout: 60000
+          healthCheckInterval: 5000
+          preWarm: true
