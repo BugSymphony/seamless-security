@@ -23,9 +23,9 @@ import com.seamless.security.access.core.spec.operator.CriteriaOperator;
 import com.seamless.security.access.core.spec.value.ColumnValue;
 import com.seamless.security.guardrail.api.engine.GuardrailEngine;
 import com.seamless.security.guardrail.dsl.Guardrails;
-import com.seamless.security.identity.core.context.SeamlessRequestContext;
-import com.seamless.security.identity.core.domain.user.StandardUser;
-import com.seamless.security.identity.core.service.auth.impl.InMemoryUserDetailsManager;
+import com.seamless.security.identity.auth.context.SeamlessRequestContext;
+import com.seamless.security.identity.auth.domain.user.StandardUser;
+import com.seamless.security.identity.auth.service.auth.impl.InMemoryUserDetailsManager;
 
 /**
  * @author William Qin

@@ -6,7 +6,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StreamUtils;
 
-import com.seamless.security.identity.core.support.utils.JsonUtils;
+import com.seamless.security.identity.auth.support.utils.JsonUtils;
 import com.seamless.security.sample.travel.model.BudgetInput;
 import com.seamless.security.sample.travel.model.BudgetResult;
 import com.seamless.security.sandbox.core.ExecutionResult;

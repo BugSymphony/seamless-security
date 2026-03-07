@@ -11,7 +11,7 @@ Agent的全链路安全中枢，为企业级AI应用提供从身份认证到内�
 ## 🌟 AI Agent全链路安全能力
 
 - **🔐 Agent 身份与信任体系（Identity）**  
-  通过机器人账户与双 Token 机制，将 AI Agent 无缝纳入企业身份与授权体系，明确 Agent 的权限边界与代理关系。
+  面向 AI Agent 的身份运行时框架，用于构建可解释、可审计的执行身份体系；且在不破坏现有安全体系的前提下，无缝融入企业现有的认证与授权架构。
 
 - **🔍 数据访问与上下文安全（Access）**  
   面向多数据源的统一访问控制中枢，基于 Agent 身份与任务上下文，实现细粒度、可感知的数据访问与过滤。
@@ -76,28 +76,66 @@ Seamless Security 采用 **AI Agent 原生设计理念**，构建了一套可插
 
 **AI Agent 身份体系与企业安全集成枢纽**
 
-`seamless-security-identity` 是 Seamless Security 的**信任根**，负责解决 AI Agent  
-在企业环境中“如何被识别、如何被授权、如何被审计”的核心问题。
+`seamless-security-identity` 是 Seamless Security 的**信任根**，用于在企业系统中建立可解释、可审计的 AI Agent 执行身份体系。
 
-该模块以 **机器人账户** 为核心抽象，**不破坏现有安全体系** 的前提下，无缝融入企业现有的认证与授权架构。
+在 Agent 驱动系统中，系统行为往往不再由用户直接执行，而是通过 Agent、自动化服务或工具链完成。
+传统以 User 为中心的身份模型难以表达：
+
+- 谁承担责任（Principal）
+- 谁在执行操作（Executor）
+- 行为为什么被允许（Delegation）
+
+seamless-security-identity 提供一套 Identity Runtime 机制，
+将这些语义引入系统运行时，使 Agent 执行行为始终具备清晰的身份来源与责任归属。
+其核心思想是：
+> 所有系统执行行为，都必须绑定一个可计算、可审计的执行身份。
 
 **核心能力：**
 
-**核心能力：**
+- ** Agent 执行身份模型 **
 
-- **机器人账户与 Agent 身份建模**
-    - 将 AI Agent 作为一等主体纳入身份系统
-    - 支持系统 Agent / 工具 Agent / 子 Agent 等形态
-    - 明确 Agent 的所有者、生命周期与派生关系
+  一次执行行为被建模为 DelegatedIdentity：
+  ```
+  Principal -> Executor -> Resource
+  ```
+  其中包含：
+    - Principal：责任主体（User / Service）
+    - Executor：执行体（Agent / Robot / 自动化程序）
+    - Effective Authorities：计算后的有效权限
+    - Execution Constraints：执行约束
 
-- **无缝集成企业现有安全体系**
-    - 深度兼容 Spring Security / OAuth 2.x
-    - 复用用户、组织、角色与权限模型
-    - 避免引入割裂的 Agent 专属认证通道
+  权限不是简单继承，而是计算结果：
+  ```text
+  Effective Authorities =Principal 可授权范围 ∩ Executor 可执行能力
+  ```
+  所有 Agent 行为必须建立在 可验证的委托关系之上。
 
-- **统一安全上下文传播**
-    - Agent 身份、能力声明与代理关系沿调用链自动传递
-    - 为 Access / Guardrail / Sandbox / Audit 模块提供统一安全基础
+- ** 运行时身份上下文（InvocationContext）**
+
+  在多 Agent 调用链中，InvocationContext 用于传播执行身份，
+  强制采用结构化作用域：
+    - 每一次进入执行作用域时创建新的 InvocationFrame
+    - 作用域结束时自动退出该 Frame
+    - 调用栈始终保持 LIFO（后进先出） 结构
+
+  这意味着：
+    - 身份上下文不会泄漏
+    - 调用结束后上下文自动恢复
+    - 委托关系天然形成 Delegation Chain
+    - 审计链始终完整
+
+  这种设计使执行身份成为运行时的一等公民。
+
+- ** 无缝接入企业安全体系 **
+
+  seamless-security-identity 不替代现有 IAM，而是建立在其之上。
+  兼容：
+    - Spring Security
+    - OAuth 2.x
+    - RBAC / ABAC
+    - 企业 IAM
+
+  使 Agent 执行行为能够自然融入企业统一安全体系。
 
 **价值体现：**
 > 让 AI Agent 以标准化、安全、可治理的方式接入企业身份体系，而不是成为体系外的“特权调用者”。
@@ -240,6 +278,7 @@ Agent 在具备“执行能力”的同时，始终运行在明确、安全的�
 
 ### 📘 用户文档
 
+- [AI Agent 身份体系白皮书](./doc/white-paper-identity.md) - AI Agent 身份体系白皮书
 - [用户入门指南](./doc/user-getting-started-guide.md) - 面向用户的完整使用指南
 - [示例项目文档](./doc/samples-guide.md) - 所有示例项目的详细说明
 

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -35,16 +36,19 @@ public class AuditAutoConfiguration {
 		this.applicationEventPublisher = applicationEventPublisher;
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public AuditEventPublisher simpleAuditEventPublisher() {
 		return new SimpleAuditEventPublisher();
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public AuditEventSink auditEventSink() {
 		return new LoggerAuditEventSink();
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public AuditEventManager auditEventManager(List<AuditEventSink> sinks) {
 		return new DefaultAuditEventManager(sinks);
@@ -55,6 +59,7 @@ public class AuditAutoConfiguration {
 		return new SimpleAuditEventListener(auditEventManager);
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public AuditAspect auditAspect(AuditEventPublisher auditEventPublisher) {
 		return new AuditAspect(auditEventPublisher);

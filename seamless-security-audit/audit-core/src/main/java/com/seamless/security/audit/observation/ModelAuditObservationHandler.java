@@ -37,7 +37,7 @@ public abstract class ModelAuditObservationHandler<T extends Observation.Context
 			AuditIdProvider<String> auditIdProvider, AuditContextProvider auditContextProvider,
 			AuditPrincipalProvider auditPrincipalProvider) {
 		this.auditEventPublisher = auditEventPublisher;
-		this.auditIdProvider = auditIdProvider;
+		this.auditIdProvider = auditIdProvider == null ? AuditIdProvider.DEFAULT : auditIdProvider;
 		this.auditContextProvider = auditContextProvider;
 		this.auditPrincipalProvider = auditPrincipalProvider;
 	}

@@ -13,7 +13,8 @@
     <dependencies>
         <dependency>
             <groupId>com.seamless.security.identity</groupId>
-            <artifactId>identity-core</artifactId>
+            <artifactId>identity-auth</artifactId>
+            <version>${revision}</version>
         </dependency>
     </dependencies>
 

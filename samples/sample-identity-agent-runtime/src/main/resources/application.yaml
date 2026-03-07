@@ -1,0 +1,7 @@
+server:
+  port: 9000
+
+spring:
+  ai:
+    deepseek:
+      api-key: ${AI_DEEPSEEK_API_KEY}

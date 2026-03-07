@@ -34,7 +34,7 @@ public class EmbeddingModelAuditObservationHandler extends
 		super(auditEventPublisher);
 	}
 
-	protected EmbeddingModelAuditObservationHandler(AuditEventPublisher auditEventPublisher,
+	public EmbeddingModelAuditObservationHandler(AuditEventPublisher auditEventPublisher,
 			AuditIdProvider<String> auditIdProvider, AuditContextProvider auditContextProvider,
 			AuditPrincipalProvider auditPrincipalProvider) {
 		super(auditEventPublisher, auditIdProvider, auditContextProvider, auditPrincipalProvider);

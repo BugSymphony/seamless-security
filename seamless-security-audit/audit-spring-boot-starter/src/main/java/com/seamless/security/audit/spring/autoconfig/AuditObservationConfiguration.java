@@ -21,17 +21,20 @@ import com.seamless.security.audit.observation.ToolAuditObservationHandler;
 @Configuration(proxyBeanMethods = false)
 public class AuditObservationConfiguration {
 
+	@ConditionalOnMissingBean
 	@Bean
 	public ChatClientAuditObservationHandler chatClientAuditObservationHandler(
 			AuditEventPublisher auditEventPublisher) {
 		return new ChatClientAuditObservationHandler(auditEventPublisher);
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public ChatModelAuditObservationHandler chatModelAuditObservationHandler(AuditEventPublisher auditEventPublisher) {
 		return new ChatModelAuditObservationHandler(auditEventPublisher);
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public EmbeddingModelAuditObservationHandler embeddingModelAuditObservationHandler(
 			AuditEventPublisher auditEventPublisher) {
@@ -43,11 +46,13 @@ public class AuditObservationConfiguration {
 		return new ImageModelAuditObservationHandler();
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public ToolAuditObservationHandler toolAuditObservationHandler(AuditEventPublisher auditEventPublisher) {
 		return new ToolAuditObservationHandler(auditEventPublisher);
 	}
 
+	@ConditionalOnMissingBean
 	@Bean
 	public AuditObservationRegistryPostProcessor auditObservationRegistryPostProcessor(
 			ObjectProvider<AuditObservationHandler<?>> auditObservationHandlers) {

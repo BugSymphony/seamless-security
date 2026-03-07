@@ -17,6 +17,9 @@
     <modules>
         <module>identity-core</module>
         <module>identity-spring-boot-starter</module>
+        <module>identity-spring-ai</module>
+        <module>identity-api</module>
+        <module>identity-auth</module>
     </modules>
 
 

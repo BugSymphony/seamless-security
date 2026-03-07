@@ -16,9 +16,9 @@ import com.seamless.security.access.core.spec.column.Field;
 import com.seamless.security.access.core.spec.condition.AtomicCondition;
 import com.seamless.security.access.core.spec.condition.NestedCondition;
 import com.seamless.security.access.core.spec.value.ColumnValue;
-import com.seamless.security.identity.core.context.SeamlessRequestContext;
-import com.seamless.security.identity.core.domain.user.StandardUser;
-import com.seamless.security.identity.core.service.auth.impl.InMemoryUserDetailsManager;
+import com.seamless.security.identity.auth.context.SeamlessRequestContext;
+import com.seamless.security.identity.auth.domain.user.StandardUser;
+import com.seamless.security.identity.auth.service.auth.impl.InMemoryUserDetailsManager;
 
 /**
  * @author William Qin

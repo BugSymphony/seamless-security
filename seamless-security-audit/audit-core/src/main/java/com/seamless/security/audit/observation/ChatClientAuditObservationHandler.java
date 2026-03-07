@@ -27,7 +27,7 @@ public class ChatClientAuditObservationHandler extends
 		super(auditEventPublisher);
 	}
 
-	protected ChatClientAuditObservationHandler(AuditEventPublisher auditEventPublisher,
+	public ChatClientAuditObservationHandler(AuditEventPublisher auditEventPublisher,
 			AuditIdProvider<String> auditIdProvider, AuditContextProvider auditContextProvider,
 			AuditPrincipalProvider auditPrincipalProvider) {
 		super(auditEventPublisher, auditIdProvider, auditContextProvider, auditPrincipalProvider);
